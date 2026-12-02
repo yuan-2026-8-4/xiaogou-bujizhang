@@ -1,7 +1,7 @@
 {
-  "versionCode": 196,
-  "versionName": "2.8.7",
+  "versionCode": 197,
+  "versionName": "2.8.8",
   "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-latest.apk",
-  "changelog": "1. 「我的 → 关于小狗不记账」新增“检查更新”，可手动检测新版本并直接下载\n2. 启动自动更新提醒继续保留，可随时手动复查\n3. 优化更新提示：“已是最新版本”与“检查失败”均有明确提示",
+  "changelog": "手动检查更新测试",
   "force": false
 }
