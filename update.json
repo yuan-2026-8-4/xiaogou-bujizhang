@@ -1,7 +1,7 @@
 {
-  "versionCode": 198,
-  "versionName": "2.8.9",
-  "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-v2.8.9.apk",
-  "changelog": "1. 协同账本全页面自动同步（首页/统计/全部账单/账本详情），切换页面不再停止同步\n2. 同步失败不再静默：网络异常、登录过期、被移出账本、上推被拒绝都会提示\n3. 修复同一设备连续编辑时第二次修改丢失的问题\n4. 修复远端旧数据回滚本地新账单、增量水位线越过未同步账单导致的丢单\n5. 协同账单被他人删除或权限不足时，保存会明确提示失败",
+  "versionCode": 199,
+  "versionName": "2.9.0",
+  "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-v2.9.0.apk",
+  "changelog": "1. 预算新增周预算 / 年预算，并支持按近 3 月平均给出月预算建议\n2. 备份中心：新增 Excel（.xlsx）导出，统一明文 CSV / 加密备份 / 导入恢复入口\n3. 设置页新增协同同步诊断：查看同步状态、待同步笔数、失败原因，支持立即同步\n4. 新增商户记忆管理：查看 / 删除自动学习到的商户分类与备注\n5. 结算页新增「复制清单」，一键生成催收文案粘贴到微信",
   "force": false
 }
