@@ -1,0 +1,7 @@
+{
+  "versionCode": 196,
+  "versionName": "2.8.7",
+  "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-latest.apk",
+  "changelog": "1. 新增 App 内更新提醒：启动后自动检测新版本，弹窗引导一键下载更新\n2. 记账页备注/日期栏固定在键盘上方，分类再多也不会被挤出屏幕",
+  "force": false
+}
