@@ -1,7 +1,7 @@
 {
-  "versionCode": 196,
-  "versionName": "2.8.7",
-  "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-v2.8.7.apk",
-  "changelog": "1. 「我的 → 关于小狗不记账」新增“检查更新”，可手动检测新版本并直接下载\n2. 启动自动更新提醒继续保留，可随时手动复查\n3. 优化更新提示：“已是最新版本”与“检查失败”均有明确提示",
+  "versionCode": 197,
+  "versionName": "2.8.8",
+  "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-v2.8.8.apk",
+  "changelog": "1. 支付确认后记住商户分类与备注，同一商户下次自动套用\n2. 账单支持批量改分类 / 批量删除，并可保存「常用」筛选视图\n3. 周期记账新增智能订阅识别，涨价时自动提示\n4. 分类管理支持合并，历史账单与预算一并迁移\n5. 小组件点击账本名可快速切换账本\n6. 支持系统指纹/图案解锁，并新增加密备份导出与导入",
   "force": false
 }
