@@ -180,7 +180,7 @@
       </span>
       <span class="tx">
         <span class="tt" id="dlTitle">下载安卓安装包</span>
-        <span class="ds" id="dlDesc">v2.9.1 正式版 · 约 17 MB · 安装即用</span>
+        <span class="ds" id="dlDesc">v2.10.0 正式版 · 约 17 MB · 安装即用</span>
       </span>
       <span class="go" aria-hidden="true">›</span>
     </button>
@@ -293,7 +293,7 @@
   "use strict";
 
   /* ===== 可配置项（发版时由 deploy-invite.mjs 自动写入 APP_VERSION） ===== */
-  var APP_VERSION = "2.10.0";
+  var APP_VERSION = "2.11.0";
   var APK_BASE = "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/";
   var APK_URL = APK_BASE + "xiaogou-v" + APP_VERSION + ".apk";
   var APP_SCHEME = "xiaogou"; // xiaogou://invite?code=XXXX
@@ -308,12 +308,18 @@
 
   /* ===== 邀请码本地保留：下载安装后回到本页仍能找回 ===== */
   var STORAGE_KEY = "xg_invite_code";
+  var LEDGER_KEY = "xg_invite_ledger";
   try {
     if (!code) {
       var savedCode = localStorage.getItem(STORAGE_KEY);
       if (savedCode) code = savedCode;
     }
+    if (!ledger) {
+      var savedLedger = localStorage.getItem(LEDGER_KEY);
+      if (savedLedger) ledger = savedLedger;
+    }
     if (code) localStorage.setItem(STORAGE_KEY, code);
+    if (ledger) localStorage.setItem(LEDGER_KEY, ledger);
   } catch (e) {}
 
   var $ = function (id) { return document.getElementById(id); };
@@ -353,13 +359,18 @@
   function downloadUrl() {
     var q = [];
     if (code) { q.push("from=invite", "code=" + encodeURIComponent(code)); }
+    else if (ledger) { q.push("from=invite"); }
     else { q.push("from=scan"); }
+    if (ledger) { q.push("ledger=" + encodeURIComponent(ledger)); }
     return APK_URL + (APK_URL.indexOf("?") >= 0 ? "&" : "?") + q.join("&");
   }
   function doDownload() {
     if (isWechat) { $("wxMask").classList.add("show"); return; }
     // 下载前保留邀请码：安装后回到本页仍可复制
-    try { if (code) localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+    try {
+      if (code) localStorage.setItem(STORAGE_KEY, code);
+      if (ledger) localStorage.setItem(LEDGER_KEY, ledger);
+    } catch (e) {}
     toast(code ? ("开始下载，安装后回来复制推荐码 " + code) : ("开始下载：" + DOWNLOAD_NAME));
     window.location.href = downloadUrl();
   }
@@ -369,7 +380,9 @@
     if (isWechat) { $("wxMask").classList.add("show"); return; }
     if (!isAndroid) { toast("当前设备暂只支持安卓，已为你打开下载"); doDownload(); return; }
     toast("正在打开小狗不记账…");
-    var deep = APP_SCHEME + "://invite" + (code ? "?code=" + encodeURIComponent(code) : "");
+    var deep = APP_SCHEME + "://invite" +
+      (code ? "?code=" + encodeURIComponent(code) : "") +
+      (ledger ? (code ? "&" : "?") + "ledger=" + encodeURIComponent(ledger) : "");
     var start = Date.now();
     var timer = setTimeout(function () {
       if (Date.now() - start < 2600 && !document.hidden) {
@@ -414,11 +427,11 @@
     $("codeChip").hidden = false;
     $("chipCode").textContent = code;
     $("ivCode").textContent = code;
-    if (ledger) $("ivLedger").textContent = "账本：" + ledger;
   } else {
     $("ivCode").textContent = "无推荐码";
     $("ivTip").textContent = "本页没有携带好友推荐码；如好友分享了推荐码，注册后在「我的 → 邀请好友 → 我有好友推荐码」里填写即可。";
   }
+  if (ledger) $("ivLedger").textContent = "账本邀请码：" + ledger;
 
   /* ===== 选项点击 ===== */
   Array.prototype.forEach.call(document.querySelectorAll(".opt"), function (btn) {
