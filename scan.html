@@ -207,13 +207,13 @@
       <span class="go" aria-hidden="true">›</span>
     </button>
 
-    <button class="opt" data-act="invite" aria-label="查看邀请码与会员规则">
+    <button class="opt" data-act="invite" aria-label="查看好友推荐码与会员规则">
       <span class="ico" aria-hidden="true">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
       </span>
       <span class="tx">
-        <span class="tt">邀请码 / 领会员</span>
-        <span class="ds">注册即得 7 天会员，邀请好友还能升级卡型</span>
+        <span class="tt">好友推荐码 / 领会员</span>
+        <span class="ds">新人礼 7 天 + 好友礼 7 天，共 14 天会员</span>
       </span>
       <span class="go" aria-hidden="true">›</span>
     </button>
@@ -224,7 +224,7 @@
   <ol class="steps">
     <li><span class="n">1</span>下载并安装「小狗不记账」</li>
     <li><span class="n">2</span>注册 / 登录，开始记第一笔</li>
-    <li><span class="n">3</span>有邀请码就在「我的 → 邀请好友」里填写</li>
+    <li><span class="n">3</span>在「我的 → 邀请好友 → 我有好友推荐码」填写本页推荐码</li>
   </ol>
 
   <p class="footer">四川杰曜昱安品牌管理有限公司<br/>小狗不记账 · 把每一笔都记清楚</p>
@@ -260,21 +260,21 @@
 
 <section class="sheet" id="sheetInvite" role="dialog" aria-modal="true" aria-labelledby="ivTitle">
   <div class="bar"></div>
-  <div class="hd"><h2 id="ivTitle">邀请码 / 领会员</h2><button class="x" data-close aria-label="关闭">✕</button></div>
+  <div class="hd"><h2 id="ivTitle">好友推荐码 / 领会员</h2><button class="x" data-close aria-label="关闭">✕</button></div>
   <div class="bd">
     <div class="invite-code">
-      <div class="lb">你的邀请码</div>
+      <div class="lb">好友推荐码</div>
       <div class="cd" id="ivCode">——</div>
       <div class="lg" id="ivLedger"></div>
     </div>
-    <button class="btn btn-ghost" style="margin-top:12px" id="btnCopyInvite">复制邀请码</button>
+    <button class="btn btn-ghost" style="margin-top:12px" id="btnCopyInvite">复制好友推荐码</button>
     <ol class="steps" style="margin-top:14px">
       <li><span class="n">1</span>下载并安装「小狗不记账」</li>
-      <li><span class="n">2</span>注册 / 登录后在「我的 → 邀请好友」输入邀请码</li>
-      <li><span class="n">3</span>被邀请人注册即得 7 天会员，立即生效</li>
-      <li><span class="n">4</span>邀请人：第 1 / 3 / 5 / 10 位好友分别得月卡 / 半年卡 / 年卡 / 永久卡</li>
+      <li><span class="n">2</span>注册 / 登录后在「我的 → 邀请好友 → 我有好友推荐码」填写</li>
+      <li><span class="n">3</span>被邀请人注册即得新人礼 7 天 + 好友礼 7 天，共 14 天会员</li>
+      <li><span class="n">4</span>邀请人：第 1 / 3 / 5 / 10 位好友分别得月卡 / 半年卡 / 年卡 / 永久卡（限时活动，第 20 位再得永久卡）</li>
     </ol>
-    <p class="tip" id="ivTip">没有邀请码也能先下载体验，之后随时在 App 里绑定。</p>
+    <p class="tip" id="ivTip">没有推荐码也能先下载体验，之后随时在 App 里绑定。</p>
     <button class="btn btn-primary" style="margin-top:12px" data-act="download" id="btnDlInvite">先去下载安装包</button>
   </div>
 </section>
@@ -293,7 +293,7 @@
   "use strict";
 
   /* ===== 可配置项（发版时由 deploy-invite.mjs 自动写入 APP_VERSION） ===== */
-  var APP_VERSION = "2.9.1";
+  var APP_VERSION = "2.10.0";
   var APK_BASE = "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/";
   var APK_URL = APK_BASE + "xiaogou-v" + APP_VERSION + ".apk";
   var APP_SCHEME = "xiaogou"; // xiaogou://invite?code=XXXX
@@ -305,6 +305,16 @@
   var ledger = (params.get("ledger") || "").trim();
   var isWechat = /MicroMessenger/i.test(navigator.userAgent);
   var isAndroid = /Android/i.test(navigator.userAgent);
+
+  /* ===== 邀请码本地保留：下载安装后回到本页仍能找回 ===== */
+  var STORAGE_KEY = "xg_invite_code";
+  try {
+    if (!code) {
+      var savedCode = localStorage.getItem(STORAGE_KEY);
+      if (savedCode) code = savedCode;
+    }
+    if (code) localStorage.setItem(STORAGE_KEY, code);
+  } catch (e) {}
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -348,7 +358,9 @@
   }
   function doDownload() {
     if (isWechat) { $("wxMask").classList.add("show"); return; }
-    toast("开始下载：" + DOWNLOAD_NAME);
+    // 下载前保留邀请码：安装后回到本页仍可复制
+    try { if (code) localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+    toast(code ? ("开始下载，安装后回来复制推荐码 " + code) : ("开始下载：" + DOWNLOAD_NAME));
     window.location.href = downloadUrl();
   }
 
@@ -404,8 +416,8 @@
     $("ivCode").textContent = code;
     if (ledger) $("ivLedger").textContent = "账本：" + ledger;
   } else {
-    $("ivCode").textContent = "无邀请码";
-    $("ivTip").textContent = "本页没有携带邀请码；如好友分享了邀请码，注册后在「我的 → 邀请好友」里填写即可。";
+    $("ivCode").textContent = "无推荐码";
+    $("ivTip").textContent = "本页没有携带好友推荐码；如好友分享了推荐码，注册后在「我的 → 邀请好友 → 我有好友推荐码」里填写即可。";
   }
 
   /* ===== 选项点击 ===== */
@@ -423,8 +435,8 @@
   });
 
   $("btnCopyInvite").addEventListener("click", function () {
-    if (!code) { toast("本页没有邀请码"); return; }
-    copy(code, "邀请码已复制：" + code);
+    if (!code) { toast("本页没有好友推荐码"); return; }
+    copy(code, "好友推荐码已复制：" + code);
   });
 
   /* ===== 微信内提示 ===== */
