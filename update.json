@@ -1,7 +1,7 @@
 {
-  "versionCode": 200,
-  "versionName": "2.9.1",
-  "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-v2.9.1.apk",
-  "changelog": "1. 修复部分永久会员更新到新版本后会员消失、显示为免费用户的问题\n2. 会员状态缓存优化：启动或网络波动时不再误判为免费，永久会员权益保持有效\n3. 登录状态失效时不再自动退出账号，会员中心会提示重新登录以恢复会员身份",
+  "versionCode": 201,
+  "versionName": "2.10.0",
+  "apkUrl": "https://yuan-2026-8-4.github.io/xiaogou-bujizhang/apk/xiaogou-v2.10.0.apk",
+  "changelog": "1. 新增「我有好友推荐码」手动填写入口，从网页下载安装后不再丢邀请码\n2. 自动识别剪贴板中的好友推荐码，弹窗确认后一键领取（不会静默提交）\n3. 邀请码先保留 7 天，点「以后再说」不再清空，可随时在邀请区继续领取\n4. 领取成功后立即刷新会员状态并展示新的到期时间\n5. 邀请奖励升级不再吞掉原有剩余天数\n6. 防刷修复：设备与 IP 改由服务端获取，异常邀请可重试\n7. 文案统一：会员侧「好友推荐码」、协同侧「账本邀请码」；明确「新人礼 7 天 + 好友礼 7 天 = 14 天」\n8. 补齐 assetlinks.json，安卓 App Links 可直接唤起 App",
   "force": false
 }
